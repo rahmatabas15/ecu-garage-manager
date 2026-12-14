@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <meta name="theme-color" content="#101714">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ECU Garage">
+<link rel="manifest" href="./manifest.json">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101714">
+  <title>ECU Garage Manager</title>
+  <link rel="stylesheet" href="style.css">
+  <meta name="theme-color" content="#101714">
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ECU Garage">
+
+<link rel="manifest" href="./manifest.json">
+</head>
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./service-worker.js")
+        .catch(error => console.error("SW Error:", error));
+    });
+  }
+</script>
+<body>
+  
+  <header class="header">
+    <div>
+      <div class="logo">ECU<span>GARAGE</span></div>
+      <small>WORKSHOP MANAGEMENT SYSTEM</small>
+    </div>
+    <div class="header-icon">⚙</div>
+  </header>
+  
+  <main>
+    
+    <section class="welcome">
+      <p>WORKSHOP DASHBOARD</p>
+      <h1>ECU Garage Manager</h1>
+      <div id="todayDate" class="today"></div>
+    </section>
+    
+    <section class="stats">
+      <div class="stat">
+        <span>TOTAL SERVIS</span>
+        <strong id="totalService">0</strong>
+      </div>
+      <div class="stat">
+        <span>GARANSI AKTIF</span>
+        <strong id="activeWarranty">0</strong>
+      </div>
+      <div class="stat">
+        <span>GARANSI HABIS</span>
+        <strong id="expiredWarranty">0</strong>
+      </div>
+    </section>
+    
+    <section class="section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">CUSTOMER DATABASE</p>
+          <h2>Input Pengerjaan</h2>
+        </div>
+        <span class="status-dot">● ONLINE</span>
+      </div>
+      
+      <form id="serviceForm">
+        
+        <input type="hidden" id="editId">
+        
+        <div class="form-grid">
+          
+          <div class="field full">
+            <label>Tanggal Pengerjaan</label>
+            <input type="date" id="serviceDate" required>
+          </div>
+          
+          <div class="field">
+            <label>Nama Pelanggan</label>
+            <input type="text" id="customer" placeholder="Nama pelanggan" required>
+          </div>
+          
+          <div class="field">
+            <label>Nomor WhatsApp</label>
+            <input type="tel" id="phone" placeholder="08xxxxxxxxxx">
+          </div>
+          
+          <div class="field">
+            <label>Motor Honda</label>
+            <select id="motor" required>
+              <option value="">Pilih tipe motor</option>
+              <option>Honda Beat</option>
+              <option>Honda Beat Pop</option>
+              <option>Honda Beat Street</option>
+              <option>Honda Scoopy</option>
+              <option>Honda Vario 110</option>
+              <option>Honda Vario 125</option>
+              <option>Honda Vario 150</option>
+              <option>Honda Vario 160</option>
+              <option>Honda PCX 150</option>
+              <option>Honda PCX 160</option>
+              <option>Honda ADV 150</option>
+              <option>Honda ADV 160</option>
+              <option>Honda CB150R</option>
+              <option>Honda CBR150R</option>
+              <option>Honda Sonic 150R</option>
+              <option>Honda Supra X 125</option>
+              <option>Honda Supra GTR 150</option>
+              <option>Honda Verza</option>
+              <option>Honda CRF150L</option>
+              <option>Lainnya</option>
+            </select>
+          </div>
+          
+          <div class="field">
+            <label>Tahun Motor</label>
+            <input type="number" id="year" placeholder="Contoh: 2022" min="1980" max="2099">
+          </div>
+          
+          <div class="field full">
+            <label>Detail Motor Jika Lainnya</label>
+            <input type="text" id="otherMotor" placeholder="Isi jika memilih motor lainnya">
+          </div>
+          
+          <div class="field">
+            <label>Kapasitas Mesin (CC)</label>
+            <input type="number" id="cc" placeholder="Contoh: 150">
+          </div>
+          
+          <div class="field">
+            <label>Jenis ECU</label>
+            <select id="ecu" required>
+              <option value="">Pilih ECU</option>
+              <option>ECU Standar Honda</option>
+              <option>Juken 5 BRT</option>
+              <option>Juken 5+ BRT</option>
+              <option>Juken 6 BRT</option>
+              <option>Juken Racing BRT</option>
+              <option>ECU Lainnya</option>
+            </select>
+          </div>
+          
+          <div class="field">
+            <label>Konfigurasi Mesin</label>
+            <input type="text" id="engine" placeholder="Contoh: Bore up, piston standar">
+          </div>
+          
+          <div class="field">
+            <label>Bahan Bakar</label>
+            <select id="fuel">
+              <option value="">Pilih bahan bakar</option>
+              <option>Pertalite</option>
+              <option>Pertamax</option>
+              <option>Pertamax Turbo</option>
+              <option>Shell Super</option>
+              <option>Lainnya</option>
+            </select>
+          </div>
+          
+          <div class="field full">
+            <label>Spesifikasi Mesin Lengkap</label>
+            <textarea id="specs" rows="3" placeholder="Contoh: Piston 58 mm, stroke standar, klep standar, throttle body 28 mm..."></textarea>
+          </div>
+          
+          <div class="field full">
+            <label>Bagian yang Dimaksimalkan</label>
+            <div class="checks">
+              <label><input type="checkbox" name="optimized" value="Fuel"> Fuel</label>
+              <label><input type="checkbox" name="optimized" value="Ignition"> Ignition</label>
+              <label><input type="checkbox" name="optimized" value="RPM"> RPM</label>
+              <label><input type="checkbox" name="optimized" value="Throttle"> Throttle</label>
+              <label><input type="checkbox" name="optimized" value="Limiter"> Limiter</label>
+              <label><input type="checkbox" name="optimized" value="Lainnya"> Lainnya</label>
+            </div>
+          </div>
+          
+          <div class="field full">
+          
+            
+<div class="field full">
+  <label>Catatan untuk Owner</label>
+  <textarea id="ownerNotes" rows="4"
+    placeholder="Pesan atau rekomendasi khusus untuk owner..."></textarea>
+</div>
+</label>Keluhan Sebelum Remap
+            <textarea id="notes" rows="3" placeholder="Catatan hasil pengerjaan, setting, atau permintaan pelanggan..."></textarea>
+          </div>
+          
+          <div class="field">
+            <label>Tanggal Mulai Garansi</label>
+            <input type="date" id="warrantyStart" required>
+          </div>
+          
+          <div class="field">
+            <label>Tanggal Garansi Berakhir</label>
+            <input type="date" id="warrantyEnd" required>
+          </div>
+          
+          <div class="field full">
+            <label>Biaya Pengerjaan (Rp)</label>
+            <input type="number" id="price" placeholder="Contoh: 350000" min="0">
+          </div>
+          
+        </div>
+        
+        <div class="form-buttons">
+          <button type="submit" class="save-btn" id="submitBtn">
+            SIMPAN DATA PENGERJAAN
+          </button>
+          <button type="button" class="cancel-btn" id="cancelEdit" hidden onclick="cancelEdit()">
+            BATAL EDIT
+          </button>
+        </div>
+        
+      </form>
+    </section>
+    
+    <section class="section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">SERVICE HISTORY</p>
+          <h2>Riwayat Pengerjaan</h2>
+        </div>
+      </div>
+      
+      <input type="search" id="search" class="search" placeholder="Cari nama, motor, atau nomor WhatsApp...">
+      
+      <div class="filter-row">
+        <button class="filter active" onclick="setFilter('all',this)">Semua</button>
+        <button class="filter" onclick="setFilter('active',this)">Garansi Aktif</button>
+        <button class="filter" onclick="setFilter('expired',this)">Garansi Habis</button>
+      </div>
+      
+      <div id="historyList"></div>
+      
+      <div id="emptyState" class="empty">
+        Belum ada data pengerjaan.
+      </div>
+    </section>
+    
+    <footer>
+      ECU GARAGE MANAGER<br>
+      <small>Workshop Management System • Version 1.0</small>
+    </footer>
+    
+  </main>
+  
+  <script src="script.js"></script>
+  <script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./service-worker.js")
+        .then(() => console.log("ECU Garage siap digunakan offline"))
+        .catch(error => console.error("SW Error:", error));
+    });
+  }
+</script>
+</body>
+
+</html>
